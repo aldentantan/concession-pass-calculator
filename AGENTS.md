@@ -1,18 +1,31 @@
 # Repository Guidelines
 
-This React/TypeScript frontend compares Singapore concession passes using uploaded SimplyGo statements, with PDF processing and fare calculation handled by a separate backend.
+This monorepo compares Singapore concession passes using SimplyGo statements.
+`frontend/` contains the React/TypeScript Vite app; `backend/` contains the
+Express/TypeScript API for PDF processing, trip distances, and fare calculation.
+Read the application-specific `AGENTS.md` before working in either folder.
 
-`npm run build` runs both TypeScript project checks (`tsc -b`) and the Vite production build; there is no separate typecheck script.
+Each application has its own package manifest and lockfile. Keep installations,
+builds, environment files, and deployment contexts independent. Do not introduce
+shared packages or change API contracts as part of structural changes.
 
-After completing each task, review the relevant documentation and update it when the task changes documented behavior, commands, configuration, structure, or contributor guidance.
+From the root, `npm run setup` installs both applications and `npm run build`
+builds both. The frontend build includes TypeScript project checks (`tsc -b`)
+and Vite; the backend build runs `tsc`. There is no separate typecheck script.
+Root lint/format commands cover the frontend; `npm test` runs backend tests with
+private-fixture and database prerequisites. Report pre-existing failures and
+unavailable prerequisites explicitly.
+
+After completing each task, review the relevant documentation and update it when
+the task changes documented behavior, commands, configuration, structure, or
+contributor guidance.
 
 ## Task-Specific Guides
 
-Read the relevant guide when working on that area:
-
-- [Project structure](docs/contributing/project-structure.md): locating modules and assets.
-- [Development commands](docs/contributing/development.md): installing, running, and previewing the app.
-- [Coding conventions](docs/contributing/coding-conventions.md): editing TypeScript and React code.
-- [Testing](docs/contributing/testing.md): validating application changes or adding tests.
-- [Git workflow](docs/contributing/git-workflow.md): writing commits and preparing PRs.
-- [Configuration and security](docs/contributing/configuration.md): environment setup and handling credentials or statements.
+- [Project structure](docs/contributing/project-structure.md): modules and assets.
+- [Development commands](docs/contributing/development.md): install, run, preview.
+- [Coding conventions](docs/contributing/coding-conventions.md): TypeScript/React.
+- [Testing](docs/contributing/testing.md): checks and private fixtures.
+- [Git workflow](docs/contributing/git-workflow.md): commits and PRs.
+- [Configuration and security](docs/contributing/configuration.md): environments.
+- [Deployment](docs/contributing/deployment.md): Vercel and Cloud Run migration.

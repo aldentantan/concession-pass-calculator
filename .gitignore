@@ -1,7 +1,21 @@
-.env
+# Local configuration (examples are safe to track)
+.env*
+!.env.example
 
-node_modules
-dist
+# Dependencies and generated files in either application
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+
+# Private statements, parser output, and test reports
+*.pdf
+backend/tests/fixtures/
+backend/output/
+backend/output.txt
+
+# Local reference documents and agent installations
 docs/*
 !docs/contributing/
 .claude/

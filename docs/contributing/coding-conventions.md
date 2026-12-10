@@ -1,13 +1,13 @@
 # Coding Conventions
 
-- Use Prettier with two-space indentation, double quotes, semicolons, trailing commas, LF line endings, and an 80-column print width. The configuration is in `.prettierrc.json`.
+- Use Prettier with two-space indentation, double quotes, semicolons, trailing commas, LF line endings, and an 80-column print width. The frontend configuration is in `frontend/.prettierrc.json`.
 - Name components and pages in PascalCase, such as `UploadPage.tsx`.
 - Prefix hooks with `use`, such as `useIsMobile.ts`.
 - Name utilities and services in camelCase, such as `commuterCategory.ts`.
-- Put shared domain types in `src/types.ts`.
-- Keep API calls in `src/services/` and the shared client in `src/utils/apiClient.ts`.
+- Put shared domain types in each application's `src/types.ts`; no shared package is configured.
+- Keep frontend API calls in `frontend/src/services/` and its shared client in `frontend/src/utils/apiClient.ts`.
 
-TypeScript checks are defined in `tsconfig.app.json`; lint rules are in `eslint.config.js`.
+Frontend TypeScript checks are defined in `frontend/tsconfig.app.json`; lint rules are in `frontend/eslint.config.js`. Backend compilation is defined in `backend/tsconfig.json` and emits CommonJS. The packages keep separate TypeScript versions and module settings.
 
 ## ESLint Rules
 
@@ -17,3 +17,11 @@ TypeScript checks are defined in `tsconfig.app.json`; lint rules are in `eslint.
 - Prettier handles formatting; `eslint-config-prettier` is applied last to disable conflicting lint rules.
 
 Type-aware promise rules are not enabled yet. Consider `@typescript-eslint/no-floating-promises` and `@typescript-eslint/no-misused-promises` in a future async-handling cleanup.
+
+## Backend
+
+The backend has no configured ESLint or Prettier command. Preserve existing style
+in untouched code. Keep HTTP handling in routes/controllers, business logic in
+services, and database queries in repositories. Backend domain types live in
+`backend/src/types.ts`; inspect frontend consumers when changing API responses.
+Root lint/format commands intentionally apply only to the frontend.

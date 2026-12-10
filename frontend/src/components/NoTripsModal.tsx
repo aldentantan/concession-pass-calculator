@@ -1,14 +1,14 @@
-import { Upload } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { Button } from './ui/button';
+import { Upload } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "./ui/button";
 
 interface NoTripsModalProps {
   isOpen: boolean;
 }
 
 export default function NoTripsModal({ isOpen }: NoTripsModalProps) {
-  if (!isOpen) return null;
   const navigate = useNavigate();
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-[1300] flex items-center justify-center">
@@ -25,14 +25,15 @@ export default function NoTripsModal({ isOpen }: NoTripsModalProps) {
           No trips found
         </h2>
         <p className="text-slate-600 text-sm mb-8">
-          Upload your SimplyGo PDF statement to see your travel analysis and concession pass recommendations.
+          Upload your SimplyGo PDF statement to see your travel analysis and
+          concession pass recommendations.
         </p>
 
         <Button
           variant="default"
           size="sm"
           className="w-full"
-          onClick={() => navigate('/upload')}
+          onClick={() => navigate("/upload")}
         >
           Upload a Statement
         </Button>

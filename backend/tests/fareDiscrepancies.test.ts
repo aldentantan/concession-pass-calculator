@@ -62,6 +62,7 @@ type FareDiscrepancyReport = {
 
 const backendRoot = path.resolve(__dirname, "..");
 const fixtureRoot = path.join(backendRoot, "tests", "fixtures");
+const fixtureName = "SimplyGo Statement Sep 2026 2249.pdf";
 const outputDir = path.join(backendRoot, "output");
 const reportPath = path.join(outputDir, "fare-discrepancies.json");
 const commuterType = normalizeCommuterType(process.env.FARE_TEST_COMMUTER_TYPE);
@@ -72,11 +73,7 @@ after(async () => {
 });
 
 test("computed journey fares match parsed PDF journey fares", async () => {
-  const pdfPaths = await findSimplyGoPdfFixtures();
-  assert.ok(
-    pdfPaths.length > 0,
-    `No SimplyGo Statement*.pdf fixtures found in ${fixtureRoot}`,
-  );
+  const pdfPaths = [path.join(fixtureRoot, fixtureName)];
 
   const report: FareDiscrepancyReport = {
     generatedAt: new Date().toISOString(),
@@ -92,8 +89,17 @@ test("computed journey fares match parsed PDF journey fares", async () => {
   for (const pdfPath of pdfPaths) {
     const pdfName = path.basename(pdfPath);
     const buffer = await fs.readFile(pdfPath);
-    const { dayGroups } = await pdfParserService.parsePdf(buffer);
+    const { month, year, dayGroups } = await pdfParserService.parsePdf(buffer);
+    assert.equal(month, "Sep");
+    assert.equal(year, 2026);
+    assert.equal(dayGroups.length, 21);
     const snapshots = snapshotParsedJourneys(dayGroups);
+    assert.equal(countStatementFareSnapshots(snapshots), 43);
+    assert.equal(
+      Math.round(dayGroups.reduce((total, dayGroup) => total + dayGroup.totalFare, 0) * 100),
+      7323,
+      "Parsed charges must match the PDF's $73.23 total",
+    );
 
     await concessionFareCalcService.calculateFaresOnConcession(
       dayGroups,
@@ -126,17 +132,6 @@ test("computed journey fares match parsed PDF journey fares", async () => {
     ].join(" "),
   );
 });
-
-async function findSimplyGoPdfFixtures(): Promise<string[]> {
-  const entries = await fs.readdir(fixtureRoot, { withFileTypes: true });
-
-  return entries
-    .filter((entry) => entry.isFile())
-    .map((entry) => entry.name)
-    .filter((name) => /^SimplyGo Statement.*\.pdf$/i.test(name))
-    .sort((a, b) => a.localeCompare(b))
-    .map((name) => path.join(fixtureRoot, name));
-}
 
 function snapshotParsedJourneys(dayGroups: DayGroup[]): ParsedJourneySnapshot[][] {
   return dayGroups.map((dayGroup) =>

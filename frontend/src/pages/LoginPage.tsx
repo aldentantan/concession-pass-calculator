@@ -1,38 +1,43 @@
-import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { useState } from "react";
-import { Link } from 'react-router';
-import { useNavigate } from 'react-router-dom';
-import { Button } from '../components/ui/button';
-import { Card } from '../components/ui/card';
-import { useAuth } from '../contexts/AuthContext';
-import { supabase } from '../supabase';
-import { clearGuestSession } from '../utils/guestSession';
+import { Link } from "react-router";
+import { useNavigate } from "react-router-dom";
+import { Button } from "../components/ui/button";
+import { Card } from "../components/ui/card";
+import { useAuth } from "../hooks/useAuth";
+import { supabase } from "../supabase";
+import { clearGuestSession } from "../utils/guestSession";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false)
+  const [showPassword, setShowPassword] = useState(false);
 
   const { session, loading, isRecoverySession } = useAuth();
   const navigate = useNavigate();
 
   const handleSignIn = async (): Promise<void> => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
     if (error) alert(error.message);
     else clearGuestSession();
   };
 
   const handleGoogleSignIn = async (): Promise<void> => {
-    const { error } = await supabase.auth.signInWithOAuth({ provider: 'google' });
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+    });
     if (error) alert(error.message);
   };
 
   if (session && isRecoverySession) {
-    navigate('/reset-password');
+    navigate("/reset-password");
   }
 
   if (session && !isRecoverySession) {
-    navigate('/upload');
+    navigate("/upload");
   }
 
   // Show verification state
@@ -40,7 +45,9 @@ export default function LoginPage() {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Card className="p-8 text-center max-w-md">
-          <h1 className="text-2xl font-semibold text-slate-900 mb-2">Authentication</h1>
+          <h1 className="text-2xl font-semibold text-slate-900 mb-2">
+            Authentication
+          </h1>
           <p className="text-slate-600 mb-2">Confirming your sign in...</p>
           <div className="flex justify-center mt-4">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-900"></div>
@@ -55,7 +62,9 @@ export default function LoginPage() {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Card className="p-8 text-center max-w-md">
-          <h1 className="text-xl font-semibold text-slate-900 mb-2">Authentication</h1>
+          <h1 className="text-xl font-semibold text-slate-900 mb-2">
+            Authentication
+          </h1>
           <p className="text-slate-600 mb-2">✓ Authentication successful!</p>
           <p className="text-slate-600">Loading your account...</p>
         </Card>
@@ -69,7 +78,9 @@ export default function LoginPage() {
       <div className="max-w-lg mx-auto px-8 py-2">
         {/* Header Section */}
         <div className="text-center mb-8">
-          <h2 className="text-3xl text-slate-900 font-semibold mb-3">Concession Pass Calculator</h2>
+          <h2 className="text-3xl text-slate-900 font-semibold mb-3">
+            Concession Pass Calculator
+          </h2>
         </div>
 
         <Card className="p-8 bg-white border-slate-200">
@@ -103,12 +114,12 @@ export default function LoginPage() {
                   <Lock className="w-5 h-5 text-slate-400" />
                 </div>
                 <input
-                  type={showPassword ? 'text' : 'password'}
+                  type={showPassword ? "text" : "password"}
                   placeholder="********"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' && email && password) {
+                    if (e.key === "Enter" && email && password) {
                       handleSignIn();
                     }
                   }}
@@ -130,7 +141,10 @@ export default function LoginPage() {
 
             {/* Forgot Password Link */}
             <div className="flex justify-end">
-              <Link to="/forget-password" className="text-sm text-blue-600 hover:text-blue-700">
+              <Link
+                to="/forget-password"
+                className="text-sm text-blue-600 hover:text-blue-700"
+              >
                 Forgot Password?
               </Link>
             </div>
@@ -187,8 +201,11 @@ export default function LoginPage() {
 
         {/* Sign Up Link */}
         <p className="text-center mt-6 text-slate-600">
-          Don't have an account?{' '}
-          <Link to="/signup" className="text-blue-600 hover:text-blue-700 font-medium">
+          Don't have an account?{" "}
+          <Link
+            to="/signup"
+            className="text-blue-600 hover:text-blue-700 font-medium"
+          >
             Sign Up
           </Link>
         </p>

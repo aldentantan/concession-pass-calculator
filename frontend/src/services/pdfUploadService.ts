@@ -1,11 +1,14 @@
 import { apiClient } from "../utils/apiClient";
-import type { FareCommuterType } from "../types";
+import type { FareCommuterType, TripSummaryResponse } from "../types";
 
 /**
  * Upload and process a PDF as a guest user.
  * The file is sent directly to the backend — no Supabase Storage or DB involvement.
  */
-export async function uploadAndProcessPdfAsGuest(file: File, commuterType: FareCommuterType) {
+export async function uploadAndProcessPdfAsGuest(
+  file: File,
+  commuterType: FareCommuterType,
+) {
   if (!file) {
     throw new Error("No file provided for upload");
   }
@@ -14,7 +17,10 @@ export async function uploadAndProcessPdfAsGuest(file: File, commuterType: FareC
   formData.append("file", file);
   formData.append("commuterType", commuterType);
 
-  const result = await apiClient.post("/statements/process-guest", formData);
+  const result = await apiClient.post<TripSummaryResponse>(
+    "/statements/process-guest",
+    formData,
+  );
 
   return {
     journeys: result.dayGroups,
@@ -22,7 +28,10 @@ export async function uploadAndProcessPdfAsGuest(file: File, commuterType: FareC
   };
 }
 
-export async function uploadAndProcessPdf(file: File, commuterType: FareCommuterType) {
+export async function uploadAndProcessPdf(
+  file: File,
+  commuterType: FareCommuterType,
+) {
   if (!file) {
     throw new Error("No file provided for upload");
   }
@@ -33,7 +42,10 @@ export async function uploadAndProcessPdf(file: File, commuterType: FareCommuter
 
   try {
     // Backend does everything: upload → parse → calculate → insert
-    const result = await apiClient.post("/statements/process", formData);
+    const result = await apiClient.post<TripSummaryResponse>(
+      "/statements/process",
+      formData,
+    );
 
     return {
       journeys: result.dayGroups,

@@ -6,14 +6,14 @@ interface TripContextType {
   dayGroups: DayGroup[];
   fares: ConcessionFareResponse;
   contextStatements: Statement[];
-  currTripsLoaded: Boolean;
+  currTripsLoaded: boolean;
   lastFetchedKey: string | null;
   cachedConcessionFares: ConcessionFareResponse | null;
   commuterCategory: UploadCommuterCategory | null;
   setDayGroups: (dayGroups: DayGroup[]) => void;
   setFares: (fares: ConcessionFareResponse) => void;
   setContextStatements: (statements: Statement[]) => void;
-  setCurrTripsLoaded: (loaded: Boolean) => void;
+  setCurrTripsLoaded: (loaded: boolean) => void;
   setLastFetchedKey: (key: string | null) => void;
   setCachedConcessionFares: (fares: ConcessionFareResponse | null) => void;
   setCommuterCategory: (commuterCategory: UploadCommuterCategory | null) => void;
@@ -32,7 +32,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const [dayGroups, setDayGroups] = useState<DayGroup[]>([]);
   const [fares, setFares] = useState<ConcessionFareResponse>(defaultFares);
   const [contextStatements, setContextStatements] = useState<Statement[]>([]);
-  const [currTripsLoaded, setCurrTripsLoaded] = useState<Boolean>(false);
+  const [currTripsLoaded, setCurrTripsLoaded] = useState<boolean>(false);
   const [lastFetchedKey, setLastFetchedKey] = useState<string | null>(null);
   const [cachedConcessionFares, setCachedConcessionFares] = useState<ConcessionFareResponse | null>(null);
   const [commuterCategory, setCommuterCategory] = useState<UploadCommuterCategory | null>(null);

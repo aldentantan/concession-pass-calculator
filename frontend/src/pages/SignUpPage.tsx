@@ -1,12 +1,12 @@
-import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { useState } from "react";
-import { Link } from 'react-router';
-import { useNavigate } from 'react-router-dom';
-import { Button } from '../components/ui/button';
-import { Card } from '../components/ui/card';
-import { useAuth } from '../contexts/AuthContext';
-import { supabase } from '../supabase';
-import { clearGuestSession } from '../utils/guestSession';
+import { Link } from "react-router";
+import { useNavigate } from "react-router-dom";
+import { Button } from "../components/ui/button";
+import { Card } from "../components/ui/card";
+import { useAuth } from "../hooks/useAuth";
+import { supabase } from "../supabase";
+import { clearGuestSession } from "../utils/guestSession";
 
 export default function SignUpPage() {
   const [email, setEmail] = useState("");
@@ -26,13 +26,13 @@ export default function SignUpPage() {
       password: password,
       options: {
         emailRedirectTo: window.location.origin,
-      }
-    })
+      },
+    });
     if (error) {
       alert(error.message);
     } else {
       clearGuestSession();
-      navigate('/signup-success');
+      navigate("/signup-success");
     }
     setSignupLoading(false);
   };
@@ -42,7 +42,9 @@ export default function SignUpPage() {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Card className="p-8 text-center max-w-md">
-          <h1 className="text-2xl font-semibold text-slate-900 mb-2">Authentication</h1>
+          <h1 className="text-2xl font-semibold text-slate-900 mb-2">
+            Authentication
+          </h1>
           <p className="text-slate-600 mb-2">Confirming your sign up...</p>
           <div className="flex justify-center mt-4">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-900"></div>
@@ -54,7 +56,7 @@ export default function SignUpPage() {
 
   // If user is logged in, return to log in page
   if (session) {
-    navigate('/upload');
+    navigate("/upload");
   }
 
   return (
@@ -62,7 +64,9 @@ export default function SignUpPage() {
       <div className="max-w-lg mx-auto px-8 py-2">
         {/* Header Section */}
         <div className="text-center mb-8">
-          <h2 className="text-3xl text-slate-900 font-semibold mb-3">Concession Pass Calculator</h2>
+          <h2 className="text-3xl text-slate-900 font-semibold mb-3">
+            Concession Pass Calculator
+          </h2>
         </div>
 
         <Card className="p-8 bg-white border-slate-200">
@@ -96,18 +100,29 @@ export default function SignUpPage() {
                   <Lock className="w-5 h-5 text-slate-400" />
                 </div>
                 <input
-                  type={showPassword ? 'text' : 'password'}
+                  type={showPassword ? "text" : "password"}
                   placeholder="********"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' && email && password && confirmPassword) {
+                    if (
+                      e.key === "Enter" &&
+                      email &&
+                      password &&
+                      confirmPassword
+                    ) {
                       handleSignUp();
                     }
                   }}
-                  onCut={(e) => { e.preventDefault() }}
-                  onCopy={(e) => { e.preventDefault() }}
-                  onPaste={(e) => { e.preventDefault() }}
+                  onCut={(e) => {
+                    e.preventDefault();
+                  }}
+                  onCopy={(e) => {
+                    e.preventDefault();
+                  }}
+                  onPaste={(e) => {
+                    e.preventDefault();
+                  }}
                   className="w-full pl-10 pr-12 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent transition-shadow"
                 />
                 <button
@@ -134,18 +149,29 @@ export default function SignUpPage() {
                   <Lock className="w-5 h-5 text-slate-400" />
                 </div>
                 <input
-                  type={showConfirmPassword ? 'text' : 'password'}
+                  type={showConfirmPassword ? "text" : "password"}
                   placeholder="********"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' && email && password && confirmPassword) {
+                    if (
+                      e.key === "Enter" &&
+                      email &&
+                      password &&
+                      confirmPassword
+                    ) {
                       handleSignUp();
                     }
                   }}
-                  onCut={(e) => { e.preventDefault() }}
-                  onCopy={(e) => { e.preventDefault() }}
-                  onPaste={(e) => { e.preventDefault() }}
+                  onCut={(e) => {
+                    e.preventDefault();
+                  }}
+                  onCopy={(e) => {
+                    e.preventDefault();
+                  }}
+                  onPaste={(e) => {
+                    e.preventDefault();
+                  }}
                   className="w-full pl-10 pr-12 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent transition-shadow"
                 />
                 <button
@@ -164,15 +190,19 @@ export default function SignUpPage() {
 
             {/* Password Match Validation */}
             {confirmPassword !== "" && password !== confirmPassword && (
-              <p className="text-sm text-red-600">
-                Passwords do not match.
-              </p>
+              <p className="text-sm text-red-600">Passwords do not match.</p>
             )}
 
             {/* Sign Up Button */}
             <Button
               onClick={handleSignUp}
-              disabled={!email || !password || !confirmPassword || (password !== confirmPassword) || signupLoading}
+              disabled={
+                !email ||
+                !password ||
+                !confirmPassword ||
+                password !== confirmPassword ||
+                signupLoading
+              }
               className="w-full"
               size="lg"
             >
@@ -182,7 +212,7 @@ export default function SignUpPage() {
                   <span>Signing Up...</span>
                 </div>
               ) : (
-                'Sign Up'
+                "Sign Up"
               )}
             </Button>
           </div>
@@ -190,8 +220,11 @@ export default function SignUpPage() {
 
         {/* Sign In Link */}
         <p className="text-center mt-6 text-slate-600">
-          Already have an account?{' '}
-          <Link to="/login" className="text-blue-600 hover:text-blue-700 font-medium">
+          Already have an account?{" "}
+          <Link
+            to="/login"
+            className="text-blue-600 hover:text-blue-700 font-medium"
+          >
             Sign In
           </Link>
         </p>

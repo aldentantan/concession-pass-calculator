@@ -24,6 +24,34 @@ automatically. See [configuration](../docs/contributing/configuration.md).
 fixtures and, for fare calculations, database access. See
 [testing](../docs/contributing/testing.md).
 
+The September 2026 2249 fixture belongs in ignored `tests/fixtures/`. Its two
+separately listed bus-to-train transfers are linked into fare journeys, producing
+43 journeys across 21 days and 74 trips while preserving the recorded $73.23.
+Concession calculations use the first qualifying Northeast off-peak train trip
+in each journey and round combined distances to one decimal place for fare bands.
+Invalid transfers within a statement journey produce an `INVALID_TRANSFER` issue;
+stop/station lookup issues continue to include `unknownStopName`, which is
+optional for other issue codes.
+
+## Reference data tools
+
+- `npm run ingest:bus-data` validates and atomically refreshes both LTA bus
+  tables, clears the bus-distance cache, and records the refresh in
+  `lta_bus_data_refreshes`. `-- --dry-run` fetches and validates without writes.
+  This replaces the separate bus-stop and bus-route ingestion commands.
+- `npm run ingest:mrt-od-distances` generates station mappings, resumable progress,
+  and SQL for the complete directed MRT/LRT origin-to-destination distance matrix
+  using Playwright. Install Chromium with `npx playwright install chromium`
+  before deliberately running this tool. It generates files but does
+  not apply its SQL to the database.
+
+MRT lookup now matches full station names ignoring case and reads the direct,
+directed distance from `mrt_edges`. A development database needs the corresponding
+origin-to-destination data from `scripts/populateMrtOriginDestinationDistances.sql`;
+the old adjacent-station edge set is insufficient. Review `schema.sql` and the
+scripts before deliberately applying database changes. Builds and tests do not
+run schema or ingestion scripts.
+
 ## Structure
 
 - `src/index.ts`: Express setup, CORS, startup database check, and server.

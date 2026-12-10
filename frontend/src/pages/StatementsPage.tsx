@@ -1,11 +1,15 @@
-import { Calendar, Eye, FileText, Trash2 } from 'lucide-react';
+import { Calendar, Eye, FileText, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
-import { useTripContext } from "../contexts/TripContext";
+import { useTripContext } from "../hooks/useTripContext";
 import { useIsMobile } from "../hooks/useIsMobile";
-import { deleteStatement, fetchStatements, viewStatementTripSummary } from "../services/statementsService";
+import {
+  deleteStatement,
+  fetchStatements,
+  viewStatementTripSummary,
+} from "../services/statementsService";
 import type { Statement } from "../types";
 
 export default function StatementsPage() {
@@ -31,12 +35,12 @@ export default function StatementsPage() {
     setDayGroups(dayGroups);
     setFares(fares);
     setContextStatements(statements);
-    navigate('/trip-summary');
+    navigate("/trip-summary");
     setLoadingStatementId(undefined);
-  }
+  };
 
   const handleDelete = async (statementId: string) => {
-    if (!confirm('Are you sure you want to delete this statement?')) return;
+    if (!confirm("Are you sure you want to delete this statement?")) return;
     await deleteStatement(statementId);
     const res = await fetchStatements();
     setStatements(res);
@@ -44,7 +48,11 @@ export default function StatementsPage() {
 
   const formatUploadDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    return date.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
   };
 
   if (loadingPage) {
@@ -60,7 +68,9 @@ export default function StatementsPage() {
       <div className="max-w-4xl mx-auto py-8 md:py-16">
         {/* Header Section */}
         <div className="mb-8 md:mb-12">
-          <h2 className="text-2xl md:text-3xl text-slate-900 mb-2 md:mb-3">My Transport Statements</h2>
+          <h2 className="text-2xl md:text-3xl text-slate-900 mb-2 md:mb-3">
+            My Transport Statements
+          </h2>
           <p className="text-base md:text-lg text-slate-600">
             View and analyze your uploaded SimplyGo PDFs
           </p>
@@ -71,12 +81,19 @@ export default function StatementsPage() {
           {statements.length === 0 ? (
             <Card className="p-12 text-center bg-slate-50 border-slate-200">
               <FileText className="w-12 h-12 text-slate-400 mx-auto mb-4" />
-              <p className="text-lg text-slate-600 mb-2">No statements uploaded yet</p>
-              <p className="text-sm text-slate-500">Upload your first SimplyGo PDF to get started</p>
+              <p className="text-lg text-slate-600 mb-2">
+                No statements uploaded yet
+              </p>
+              <p className="text-sm text-slate-500">
+                Upload your first SimplyGo PDF to get started
+              </p>
             </Card>
           ) : (
             statements.map((statement) => (
-              <Card key={statement.id} className="p-4 md:p-6 bg-white border-slate-200 hover:shadow-md transition-shadow">
+              <Card
+                key={statement.id}
+                className="p-4 md:p-6 bg-white border-slate-200 hover:shadow-md transition-shadow"
+              >
                 {isMobile ? (
                   // Mobile Layout - Stacked
                   <div className="space-y-4">
@@ -91,7 +108,10 @@ export default function StatementsPage() {
                         </h3>
                         <div className="flex items-center gap-2 text-sm text-slate-600 mb-1">
                           <Calendar className="w-3.5 h-3.5" />
-                          <span>{statement.statement_month} {statement.statement_year}</span>
+                          <span>
+                            {statement.statement_month}{" "}
+                            {statement.statement_year}
+                          </span>
                         </div>
                         <p className="text-xs text-slate-500">
                           Uploaded {formatUploadDate(statement.created_at)}
@@ -110,13 +130,17 @@ export default function StatementsPage() {
                     <div className="flex items-center justify-between pt-3 border-t border-slate-100">
                       <div className="flex gap-6">
                         <div>
-                          <p className="text-xs text-slate-600 mb-0.5">Total Fares</p>
+                          <p className="text-xs text-slate-600 mb-0.5">
+                            Total Fares
+                          </p>
                           <p className="text-base font-semibold text-slate-900">
                             ${statement.total_fare.toFixed(2)}
                           </p>
                         </div>
                         <div>
-                          <p className="text-xs text-slate-600 mb-0.5">Journeys</p>
+                          <p className="text-xs text-slate-600 mb-0.5">
+                            Journeys
+                          </p>
                           <p className="text-base font-semibold text-slate-900">
                             {statement.journey_count}
                           </p>
@@ -126,11 +150,15 @@ export default function StatementsPage() {
                       <Button
                         size="sm"
                         onClick={() => viewTripSummary(statement.id.toString())}
-                        disabled={loadingStatementId === statement.id.toString()}
+                        disabled={
+                          loadingStatementId === statement.id.toString()
+                        }
                         className="gap-1.5 px-3"
                       >
                         <Eye className="w-3.5 h-3.5" />
-                        {loadingStatementId === statement.id.toString() ? 'Loading...' : 'Analyze'}
+                        {loadingStatementId === statement.id.toString()
+                          ? "Loading..."
+                          : "Analyze"}
                       </Button>
                     </div>
                   </div>
@@ -150,7 +178,10 @@ export default function StatementsPage() {
                         </h3>
                         <div className="flex items-center gap-1.5 text-sm text-slate-600 flex-shrink-0">
                           <Calendar className="w-4 h-4" />
-                          <span>{statement.statement_month} {statement.statement_year}</span>
+                          <span>
+                            {statement.statement_month}{" "}
+                            {statement.statement_year}
+                          </span>
                         </div>
                       </div>
                       <p className="text-sm text-slate-500">
@@ -161,7 +192,9 @@ export default function StatementsPage() {
                     {/* Stats */}
                     <div className="flex items-center gap-8 flex-shrink-0">
                       <div className="text-center">
-                        <p className="text-sm text-slate-600 mb-1">Total Fares</p>
+                        <p className="text-sm text-slate-600 mb-1">
+                          Total Fares
+                        </p>
                         <p className="text-lg font-semibold text-slate-900">
                           ${statement.total_fare.toFixed(2)}
                         </p>
@@ -179,11 +212,15 @@ export default function StatementsPage() {
                       <Button
                         size="sm"
                         onClick={() => viewTripSummary(statement.id.toString())}
-                        disabled={loadingStatementId === statement.id.toString()}
+                        disabled={
+                          loadingStatementId === statement.id.toString()
+                        }
                         className="gap-2"
                       >
                         <Eye className="w-4 h-4" />
-                        {loadingStatementId === statement.id.toString() ? 'Loading...' : 'Analyze'}
+                        {loadingStatementId === statement.id.toString()
+                          ? "Loading..."
+                          : "Analyze"}
                       </Button>
                       <button
                         onClick={() => handleDelete(statement.id.toString())}

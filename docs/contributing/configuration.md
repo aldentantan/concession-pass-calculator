@@ -36,6 +36,12 @@ The backend checks its database connection on startup. Fare integration tests
 require reachable, populated Postgres; the parser regression stubs distance
 lookups but still imports database configuration and requires `DATABASE_URL`.
 
+MRT distance lookup uses direct, directed origin-to-destination rows in
+`mrt_edges`, rather than shortest paths over adjacent-station edges. The schema
+also includes bus-refresh metadata. Importing a newer backend snapshot does not
+apply SQL or refresh database contents; review data updates separately if the
+configured development database lacks the required tables or reference rows.
+
 CORS currently allows `http://localhost:5173` and
 `https://concession-pass-calculator.vercel.app`. Use the same frontend host and
 port locally, or explicitly update CORS when introducing a different origin.

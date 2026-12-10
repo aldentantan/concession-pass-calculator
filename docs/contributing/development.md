@@ -43,9 +43,10 @@ installed Prettier explicitly:
 frontend/node_modules/.bin/prettier --config frontend/.prettierrc.json --check README.md 'docs/contributing/*.md'
 ```
 
-The backend's `ingest:bus-stops` and `ingest:bus-routes` scripts import LTA data.
-They and SQL scripts require deliberate database setup; do not run them during
-routine validation.
+From `backend/`, `npm run ingest:bus-data` refreshes LTA bus stops/routes, and
+`npm run ingest:mrt-od-distances` generates directed MRT origin-to-destination
+distance data using Playwright. These tools and the SQL scripts require deliberate
+data setup; do not run them during routine validation or a source-snapshot update.
 
 See [configuration](configuration.md), [testing](testing.md), and
 [deployment](deployment.md) for their prerequisites.

@@ -41,6 +41,14 @@ To request a review, ask Codex: "Use the code-reviewer subagent to review my cur
 changes." The reviewer reports findings without editing files. You can specify
 particular files or a branch comparison.
 
-The backend was imported as a tracked-file snapshot from
-`aldentantan/concession-pass-calculator-backend`; its earlier commit history
-remains in that repository. There is no nested Git repository or submodule.
+The backend snapshot comes from `aldentantan/concession-pass-calculator-backend`
+at [`91993782d37dc45dfb3cb86c4830c0c8b60f7a3a`](https://github.com/aldentantan/concession-pass-calculator-backend/commit/91993782d37dc45dfb3cb86c4830c0c8b60f7a3a),
+verified against GitHub `main` on 2026-12-11. It includes off-peak Northeast MRT
+fares, fare-band rounding, transfer linking, exact station matching, directed MRT
+distances, and the associated regression tests and data tooling. Its earlier
+commit history remains in the source repository; this monorepo has no nested Git
+repository or submodule.
+
+Monorepo-specific deployment/configuration files and private-fixture paths are
+maintained locally. Fare regression tests select the September 2026 2249 fixture;
+the additional statement-charge preservation test is local to this monorepo.

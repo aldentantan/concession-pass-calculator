@@ -21,7 +21,7 @@ class ApiClient {
     return {};
   }
 
-  private async parseResponseBody(response: Response): Promise<any> {
+  private async parseResponseBody(response: Response): Promise<unknown> {
     const rawBody = await response.text();
     if (!rawBody) {
       return null;
@@ -31,7 +31,7 @@ class ApiClient {
       return JSON.parse(rawBody);
     } catch {
       throw new Error(
-        "The server returned an unexpected response. Please try again shortly."
+        "The server returned an unexpected response. Please try again shortly.",
       );
     }
   }
@@ -46,7 +46,18 @@ class ApiClient {
     return new Error("Request failed. Try again later.");
   }
 
-  async get(endpoint: string, params?: Record<string, any>): Promise<any> {
+  private getErrorMessage(data: unknown, fallback: string): string {
+    if (data && typeof data === "object") {
+      if ("message" in data && data.message) return String(data.message);
+      if ("error" in data && data.error) return String(data.error);
+    }
+    return fallback;
+  }
+
+  async get<T = unknown>(
+    endpoint: string,
+    params?: Record<string, unknown>,
+  ): Promise<T> {
     try {
       const authHeader = await this.getAuthHeader();
 
@@ -69,15 +80,15 @@ class ApiClient {
       const data = await this.parseResponseBody(response);
 
       if (!response.ok) {
-        throw new Error(data?.message || data?.error || "Request failed");
+        throw new Error(this.getErrorMessage(data, "Request failed"));
       }
-      return data;
+      return data as T;
     } catch (error) {
       throw this.normalizeError(error);
     }
   }
 
-  async post(endpoint: string, body: any): Promise<any> {
+  async post<T = unknown>(endpoint: string, body: unknown): Promise<T> {
     try {
       const isFormData = body instanceof FormData;
 
@@ -96,15 +107,18 @@ class ApiClient {
       const data = await this.parseResponseBody(res);
 
       if (!res.ok) {
-        throw new Error(data?.message || data?.error || `HTTP ${res.status}`);
+        throw new Error(this.getErrorMessage(data, `HTTP ${res.status}`));
       }
-      return data;
+      return data as T;
     } catch (error) {
       throw this.normalizeError(error);
     }
   }
 
-  async delete(endpoint: string, params?: Record<string, any>): Promise<any> {
+  async delete<T = unknown>(
+    endpoint: string,
+    params?: Record<string, unknown>,
+  ): Promise<T> {
     try {
       const authHeader = await this.getAuthHeader();
 
@@ -127,9 +141,9 @@ class ApiClient {
       });
       const data = await this.parseResponseBody(response);
       if (!response.ok) {
-        throw new Error(data?.message || data?.error || "Request failed");
+        throw new Error(this.getErrorMessage(data, "Request failed"));
       }
-      return data;
+      return data as T;
     } catch (error) {
       throw this.normalizeError(error);
     }

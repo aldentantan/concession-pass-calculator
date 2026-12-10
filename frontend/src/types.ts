@@ -1,6 +1,6 @@
 export interface ParsedTrip {
   date: string;
-  type: 'mrt' | 'bus';
+  type: "mrt" | "bus";
   startLocation: string;
   endLocation: string;
   fare: number;
@@ -10,7 +10,7 @@ export interface ParsedTrip {
 
 export interface Trip {
   time: string;
-  type: 'mrt' | 'bus';
+  type: "mrt" | "bus";
   busService?: string;
   startLocation: string;
   endLocation: string;
@@ -19,7 +19,7 @@ export interface Trip {
 }
 
 export interface TripIssue {
-  code: 'BUS_STOP_NOT_FOUND' | 'MRT_STATION_NOT_FOUND';
+  code: "BUS_STOP_NOT_FOUND" | "MRT_STATION_NOT_FOUND";
   message: string;
   tripIndex: number;
   busService?: string;
@@ -39,35 +39,36 @@ export interface DayGroup {
 }
 
 export interface Journey {
-    startLocation: string;
-    endLocation: string;
-    trips: Trip[];
-    tripIssues: TripIssue[];
-    fareSource: 'statement' | 'pass_usage';
-    statementFare: number | null;
-    mrtDistance: number;
-    busDistance: number;
-    fareExcludingBus: number;
-    fareExcludingMrt: number;
-    totalFare: number;
+  startLocation: string;
+  endLocation: string;
+  trips: Trip[];
+  tripIssues: TripIssue[];
+  fareSource: "statement" | "pass_usage";
+  statementFare: number | null;
+  mrtDistance: number;
+  busDistance: number;
+  fareExcludingBus: number;
+  fareExcludingMrt: number;
+  totalFare: number;
 }
 
-export interface ConcessionFareResponse { // The JSON object returned from backend after calculating fare prices with the different concession passes
+export interface ConcessionFareResponse {
+  // The JSON object returned from backend after calculating fare prices with the different concession passes
   totalFareWithNewPrices: number;
   totalFareExcludingBus: number;
   totalFareExcludingMrt: number;
 }
 
-export type UploadCommuterCategory = 'adult' | 'undergrad' | 'student';
+export type UploadCommuterCategory = "adult" | "undergrad" | "student";
 
-export type FareCommuterType = 'adult' | 'student';
+export type FareCommuterType = "adult" | "student";
 
 export interface ConcessionPass {
   id: string;
   label: string;
   monthlyPrice: number;
   description: string;
-};
+}
 
 export interface Statement {
   id: number;
@@ -79,4 +80,26 @@ export interface Statement {
   statement_month: string;
   statement_year: number;
   created_at: string;
+}
+
+export interface StatementsResponse {
+  statements: Statement[];
+}
+
+export interface MessageResponse {
+  message: string;
+}
+
+export interface TripSummaryResponse extends MessageResponse {
+  dayGroups: DayGroup[];
+  fares: ConcessionFareResponse;
+}
+
+export interface SignedLinkResponse extends MessageResponse {
+  signedLink: string;
+}
+
+export interface TripRangeResponse extends MessageResponse {
+  dayGroups: DayGroup[];
+  concessionFares: ConcessionFareResponse;
 }
